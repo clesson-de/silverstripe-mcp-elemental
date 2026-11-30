@@ -1,0 +1,8 @@
+de:
+  Clesson\MCPElemental\Constant\Configuration:
+    AREAS: 'Freigegebene Inhaltsbereiche'
+  Clesson\MCPElemental\Constant\Tool:
+    AREAS: 'Inhaltsbereiche ermitteln'
+    REORDER: 'Inhaltselemente umordnen'
+  Clesson\MCPElemental\Common:
+    AREA: 'Inhaltsbereich'

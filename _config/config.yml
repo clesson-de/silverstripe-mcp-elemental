@@ -1,0 +1,6 @@
+---
+Name: mcp-elemental-config
+---
+Clesson\MCP\Service\ServerConfiguration:
+  providers:
+    - Clesson\MCPElemental\Service\ElementTools

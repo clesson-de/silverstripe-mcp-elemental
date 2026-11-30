@@ -1,0 +1,8 @@
+en:
+  Clesson\MCPElemental\Constant\Configuration:
+    AREAS: 'Exposed content areas'
+  Clesson\MCPElemental\Constant\Tool:
+    AREAS: 'Discover content areas'
+    REORDER: 'Reorder content elements'
+  Clesson\MCPElemental\Common:
+    AREA: 'Content area'

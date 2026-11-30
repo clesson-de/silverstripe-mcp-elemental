@@ -1,0 +1,43 @@
+project:
+  type: module
+  supported_php: ["8.5"]
+  supported_silverstripe: ["6.1"]
+
+checks:
+  gitleaks:
+    enabled: true
+    missing: error
+  personal_data:
+    enabled: true
+    severity: warning
+    allow: []
+  forbidden_files:
+    enabled: true
+    patterns: ["*.sql", "*.sql.gz", "*.sqlite", "*.sqlite3", "*.db", "*.dump", "*.bak", "*.backup", "*.old", "*.tmp", "*.temp", "*.log", "*.dmp", "*.stackdump", "*.debug", ".env", ".env.local", ".env.development", ".env.production", ".env.test", "auth.json", ".idea/**", ".vscode/**", "vendor/**", "node_modules/**", "coverage/**", "copilot-instructions.md", "copilot-plan*.md", "**/*plan*.md"]
+    exclude: ["tests/fixtures/**"]
+  composer:
+    enabled: true
+    audit: true
+    outdated: false
+    resolve: false
+  documentation:
+    enabled: true
+    changelog: warning
+  silverstripe:
+    enabled: true
+  code_quality:
+    phpstan:
+      enabled: false
+      missing: warning
+      command: ["analyse", "--no-progress", "."]
+    phpcs:
+      enabled: false
+      missing: warning
+      command: ["."]
+    phpunit:
+      enabled: false
+      missing: warning
+      command: ["--no-coverage"]
+
+gate:
+  fail_on: ["error", "high", "critical"]

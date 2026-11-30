@@ -1,0 +1,20 @@
+{
+    "name": "clesson-de/silverstripe-mcp-elemental",
+    "description": "Optional Elemental adapter for the Silverstripe CMS MCP server",
+    "type": "silverstripe-vendormodule",
+    "license": "BSD-3-Clause",
+    "require": {
+        "php": "^8.5",
+        "clesson-de/silverstripe-mcp": "^0.1",
+        "silverstripe/framework": "^6.1",
+        "dnadesign/silverstripe-elemental": "^6"
+    },
+    "autoload": {
+        "psr-4": {
+            "Clesson\\MCPElemental\\": "src/"
+        }
+    },
+    "require-dev": {
+        "clesson-de/silverstripe-codeguard": "^0.0.3"
+    }
+}
