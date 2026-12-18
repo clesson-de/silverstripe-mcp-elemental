@@ -1,20 +1,40 @@
 {
     "name": "clesson-de/silverstripe-mcp-elemental",
-    "description": "Optional Elemental adapter for the Silverstripe CMS MCP server",
+    "description": "Elemental adapter for the Silverstripe CMS MCP server: lets AI assistants work with content blocks under owner and area checks.",
     "type": "silverstripe-vendormodule",
+    "keywords": [
+        "silverstripe",
+        "cms",
+        "mcp",
+        "model-context-protocol",
+        "ai",
+        "elemental"
+    ],
+    "homepage": "https://github.com/clesson-de/silverstripe-mcp-elemental",
     "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Kai Feldmaier",
+            "email": "kai.feldmaier@clesson.de",
+            "homepage": "https://clesson.de"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/clesson-de/silverstripe-mcp-elemental/issues",
+        "source": "https://github.com/clesson-de/silverstripe-mcp-elemental"
+    },
     "require": {
         "php": "^8.5",
         "clesson-de/silverstripe-mcp": "^0.1",
         "silverstripe/framework": "^6.1",
         "dnadesign/silverstripe-elemental": "^6"
     },
+    "require-dev": {
+        "clesson-de/silverstripe-codeguard": "^0.0.3"
+    },
     "autoload": {
         "psr-4": {
             "Clesson\\MCPElemental\\": "src/"
         }
-    },
-    "require-dev": {
-        "clesson-de/silverstripe-codeguard": "^0.0.3"
     }
 }
