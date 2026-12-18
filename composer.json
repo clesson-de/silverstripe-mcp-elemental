@@ -25,16 +25,32 @@
     },
     "require": {
         "php": "^8.5",
-        "clesson-de/silverstripe-mcp": "^0.1",
         "silverstripe/framework": "^6.1",
+        "silverstripe/cms": "^6",
+        "silverstripe/versioned": "^3",
+        "clesson-de/silverstripe-mcp": "^0.1",
         "dnadesign/silverstripe-elemental": "^6"
     },
     "require-dev": {
-        "clesson-de/silverstripe-codeguard": "^0.0.3"
+        "clesson-de/silverstripe-codeguard": "^0.0.3",
+        "phpunit/phpunit": "^11",
+        "silverstripe/sqlite3": "^4"
     },
     "autoload": {
         "psr-4": {
             "Clesson\\MCPElemental\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Clesson\\MCPElemental\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "silverstripe/recipe-plugin": true,
+            "silverstripe/vendor-plugin": true
         }
     }
 }

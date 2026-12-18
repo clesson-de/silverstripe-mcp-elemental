@@ -1,0 +1,6 @@
+nl:
+  Clesson\MCPElemental\Constant\Configuration:
+    AREAS: 'Vrijgegeven contentgebieden'
+  Clesson\MCPElemental\Constant\Tool:
+    AREAS: 'Contentgebieden opvragen'
+    REORDER: 'Volgorde van contentelementen wijzigen'

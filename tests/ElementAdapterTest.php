@@ -12,9 +12,9 @@ use Clesson\MCP\Model\AuditEvent;
 use Clesson\MCP\Model\RuntimeState;
 use Clesson\MCP\Service\ServerConfiguration;
 use Clesson\MCP\Service\ToolServer;
-use Clesson\MCP\Tests\Fixture\RevisionKey;
 use Clesson\MCPElemental\Content\ElementAdapter;
 use Clesson\MCPElemental\Tests\Fixture\ElementPage;
+use Clesson\MCPElemental\Tests\Fixture\RevisionKey;
 use DNADesign\Elemental\Models\BaseElement;
 use DNADesign\Elemental\Models\ElementContent;
 use DNADesign\Elemental\Models\ElementalArea;
@@ -24,9 +24,10 @@ use GuzzleHttp\Psr7\ServerRequest;
 use Clesson\MCPFluent\Content\FluentContext;
 use TractorCow\Fluent\Model\Locale;
 use TractorCow\Fluent\State\FluentState;
-use Page;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\SapphireTest;
+use SilverStripe\ORM\Connect\MySQLDatabase;
+use SilverStripe\ORM\DB;
 use SilverStripe\Security\Member;
 use SilverStripe\Security\Security;
 use SilverStripe\Versioned\Versioned;
@@ -43,7 +44,7 @@ final class ElementAdapterTest extends SapphireTest
 {
     protected $usesDatabase = true;
     protected $usesTransactions = false;
-    protected static $extra_dataobjects = [Page::class, ElementPage::class, BaseElement::class,
+    protected static $extra_dataobjects = [ElementPage::class, BaseElement::class,
         ElementContent::class, ElementalArea::class, AuditEvent::class, RuntimeState::class];
     private Member $member;
     private RevisionKey $revisionKey;
@@ -316,9 +317,18 @@ final class ElementAdapterTest extends SapphireTest
         (new ElementAdapter())->owner($first->ElementalArea(), $this->member, true);
     }
 
+    /** The MCP core keeps rate limits and locks in MySQL advisory locks, which SQLite does not provide. */
+    private function requireSharedDatabase(): void
+    {
+        if (!DB::get_conn() instanceof MySQLDatabase) {
+            self::markTestSkipped('MCP operations require MySQL or MariaDB (GET_LOCK).');
+        }
+    }
+
     /** Uses the same native Member/scope context as actual MCP handlers. */
     private function service(): RecordService
     {
+        $this->requireSharedDatabase();
         return new RecordService(new RequestContext(new AccessToken([Access::READ, Access::CREATE, Access::UPDATE], [
             'sub' => (string) $this->member->ID, 'client_id' => 'elements',
         ])));

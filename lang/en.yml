@@ -4,5 +4,3 @@ en:
   Clesson\MCPElemental\Constant\Tool:
     AREAS: 'Discover content areas'
     REORDER: 'Reorder content elements'
-  Clesson\MCPElemental\Common:
-    AREA: 'Content area'

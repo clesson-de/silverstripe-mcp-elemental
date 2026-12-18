@@ -1,0 +1,6 @@
+it:
+  Clesson\MCPElemental\Constant\Configuration:
+    AREAS: 'Aree di contenuto esposte'
+  Clesson\MCPElemental\Constant\Tool:
+    AREAS: 'Rileva le aree di contenuto'
+    REORDER: 'Riordina gli elementi di contenuto'

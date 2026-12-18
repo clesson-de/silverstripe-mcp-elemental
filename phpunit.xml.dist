@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.0/phpunit.xsd"
+         bootstrap="tests/bootstrap.php" colors="true" cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <testsuite name="mcp-elemental">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+    <php>
+        <env name="SS_DATABASE_CLASS" value="SQLite3Database"/>
+        <env name="SS_DATABASE_NAME" value="mcp_elemental_tests"/>
+        <env name="SS_SQLITE_DATABASE_PATH" value=":memory:"/>
+        <env name="SS_ENVIRONMENT_TYPE" value="dev"/>
+    </php>
+</phpunit>

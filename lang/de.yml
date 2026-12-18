@@ -4,5 +4,3 @@ de:
   Clesson\MCPElemental\Constant\Tool:
     AREAS: 'Inhaltsbereiche ermitteln'
     REORDER: 'Inhaltselemente umordnen'
-  Clesson\MCPElemental\Common:
-    AREA: 'Inhaltsbereich'

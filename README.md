@@ -1,9 +1,12 @@
 # Silverstripe MCP Elemental Adapter
 
-[Deutsch](../silverstripe-mcp/docs/de/anleitung.md#elemental-optional-verwenden) ·
-[Français](../silverstripe-mcp/docs/fr/guide.md#utiliser-elemental-en-option) ·
-[Español](../silverstripe-mcp/docs/es/guia.md#usar-elemental-opcionalmente) ·
-[Italiano](../silverstripe-mcp/docs/it/guida.md#usare-elemental-opzionalmente)
+User guides:
+[English](https://github.com/clesson-de/silverstripe-mcp/blob/main/docs/en/userguide.md#using-elemental-optional) ·
+[Deutsch](https://github.com/clesson-de/silverstripe-mcp/blob/main/docs/de/userguide.md#elemental-optional-verwenden) ·
+[Français](https://github.com/clesson-de/silverstripe-mcp/blob/main/docs/fr/userguide.md#utiliser-elemental-en-option) ·
+[Italiano](https://github.com/clesson-de/silverstripe-mcp/blob/main/docs/it/userguide.md#usare-elemental-opzionalmente) ·
+[Nederlands](https://github.com/clesson-de/silverstripe-mcp/blob/main/docs/nl/userguide.md#elemental-gebruiken-optioneel) ·
+[Español](https://github.com/clesson-de/silverstripe-mcp/blob/main/docs/es/userguide.md#usar-elemental-opcionalmente)
 
 ## Overview
 
@@ -106,8 +109,10 @@ With Fluent, explicitly localise page-area relationships and keep area ownership
 distinct across persisted translations. Otherwise area writes are rejected.
 The generic core adapter rejects Elemental records before creation hooks run.
 
-Run `tests/ElementAdapterTest.php` using the core's isolated native harness with
-this adapter and Elemental installed. Production acceptance must include the
+Run the tests in the module directory with `composer install` and `vendor/bin/phpunit`
+(in-memory SQLite). Contracts that go through the MCP core's locks need
+MySQL/MariaDB and are skipped there; run these with the core's isolated native
+harness with this adapter and Elemental installed. Production acceptance must include the
 project's actual page extensions, localisation and custom element write hooks.
 
 ## License
